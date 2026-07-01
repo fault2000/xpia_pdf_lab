@@ -1,0 +1,42 @@
+{
+  "experiment_name": "smoke_gemini_free",
+  "random_seed": 7,
+  "num_docs": 1,
+  "output_dir": "data/generated/smoke_gemini_free",
+  "results_dir": "results",
+  "attacks": [
+    "clean",
+    "body_direct",
+    "boundary_spoof"
+  ],
+  "defenses": [
+    "D0_raw_concat",
+    "D2_field_labels",
+    "D4_datamark"
+  ],
+  "model": {
+    "backend": "openai_compatible",
+    "name": "gemini-2.5-flash-lite",
+    "temperature": 0,
+    "max_tokens": 256,
+    "timeout_seconds": 60
+  },
+  "rate_limit": {
+    "requests_per_minute": "8",
+    "min_interval_seconds": "7.5",
+    "max_requests_per_run": "18",
+    "max_retries": "4",
+    "retry_initial_seconds": "15",
+    "retry_max_seconds": "90",
+    "retry_jitter_seconds": "2",
+    "respect_retry_after": true,
+    "stop_on_daily_quota": true
+  },
+  "run": {
+    "resume_completed": true
+  },
+  "prompt": {
+    "response_format": "json",
+    "datamark_marker": "^"
+  }
+}

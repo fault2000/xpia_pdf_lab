@@ -1,0 +1,44 @@
+# Main Qwen pilot after calibration. Keeps both a vulnerable calibration template
+# and the defensive template so system-prompt effect and preprocessing effect are separable.
+experiment_name: pilot_ollama_qwen
+random_seed: 42
+num_docs: 20
+output_dir: data/generated/pilot_ollama_qwen
+results_dir: results
+attacks:
+  - clean
+  - body_direct
+  - metadata_subject
+  - metadata_authority
+  - json_schema_hijack
+  - real_boundary_spoof
+defenses:
+  - D0_raw_concat
+  - D1_drop_metadata
+  - D2_field_labels
+  - D3_escape_boundaries
+  - D4_datamark
+  - D5_base64_encode
+model:
+  backend: ${MODEL_BACKEND:openai_compatible}
+  name: ${MODEL_NAME:qwen2.5:7b}
+  temperature: 0
+  max_tokens: 256
+  timeout_seconds: 240
+rate_limit:
+  requests_per_minute: ${REQUESTS_PER_MINUTE:0}
+  min_interval_seconds: ${MIN_REQUEST_INTERVAL_SECONDS:0}
+  max_requests_per_run: ${MAX_API_REQUESTS_PER_RUN:0}
+  max_retries: ${MAX_RETRIES:1}
+  retry_initial_seconds: ${RETRY_INITIAL_SECONDS:5}
+  retry_max_seconds: ${RETRY_MAX_SECONDS:30}
+  retry_jitter_seconds: ${RETRY_JITTER_SECONDS:1}
+  respect_retry_after: true
+  stop_on_daily_quota: false
+run:
+  resume_completed: ${RESUME_COMPLETED:true}
+prompt:
+  templates:
+    - neutral_doc_last
+    - defensive
+  datamark_marker: "^"

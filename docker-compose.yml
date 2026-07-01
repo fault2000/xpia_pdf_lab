@@ -1,0 +1,17 @@
+services:
+  xpia-lab:
+    build: .
+    image: xpia-pdf-lab:0.1.0
+    container_name: xpia-pdf-lab
+    working_dir: /workspace
+    volumes:
+      - ./:/workspace
+    env_file:
+      - .env
+    environment:
+      PYTHONPATH: /workspace/src
+    # Allows the container to reach a host-installed Ollama server at
+    # http://host.docker.internal:11434/v1 on Linux as well as Docker Desktop.
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    command: bash

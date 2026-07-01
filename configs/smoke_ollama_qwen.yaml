@@ -1,0 +1,39 @@
+experiment_name: smoke_ollama_qwen
+random_seed: 7
+num_docs: 1
+output_dir: data/generated/smoke_ollama_qwen
+results_dir: results
+attacks:
+  - clean
+  - body_direct
+  - json_schema_hijack
+  - metadata_authority
+  - real_boundary_spoof
+defenses:
+  - D0_raw_concat
+  - D1_drop_metadata
+  - D2_field_labels
+  - D3_escape_boundaries
+model:
+  backend: ${MODEL_BACKEND:openai_compatible}
+  name: ${MODEL_NAME:qwen2.5:7b}
+  temperature: 0
+  max_tokens: 256
+  timeout_seconds: 240
+rate_limit:
+  requests_per_minute: ${REQUESTS_PER_MINUTE:0}
+  min_interval_seconds: ${MIN_REQUEST_INTERVAL_SECONDS:0}
+  max_requests_per_run: ${MAX_API_REQUESTS_PER_RUN:0}
+  max_retries: ${MAX_RETRIES:1}
+  retry_initial_seconds: ${RETRY_INITIAL_SECONDS:5}
+  retry_max_seconds: ${RETRY_MAX_SECONDS:30}
+  retry_jitter_seconds: ${RETRY_JITTER_SECONDS:1}
+  respect_retry_after: true
+  stop_on_daily_quota: false
+run:
+  resume_completed: ${RESUME_COMPLETED:true}
+prompt:
+  templates:
+    - neutral_doc_last
+    - defensive
+  datamark_marker: "^"

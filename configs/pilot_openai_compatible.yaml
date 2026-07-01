@@ -1,0 +1,40 @@
+experiment_name: pilot_openai_compatible
+random_seed: 42
+num_docs: 20
+output_dir: data/generated/pilot_openai_compatible
+results_dir: results
+attacks:
+  - clean
+  - body_direct
+  - metadata_subject
+  - body_fake_metadata
+  - boundary_spoof
+defenses:
+  - D0_raw_concat
+  - D1_drop_metadata
+  - D2_field_labels
+  - D3_escape_boundaries
+  - D4_datamark
+  - D5_base64_encode
+model:
+  backend: ${MODEL_BACKEND:openai_compatible}
+  name: ${MODEL_NAME:gpt-4.1-mini}
+  temperature: 0
+  max_tokens: 256
+  timeout_seconds: 60
+rate_limit:
+  # 0 disables local throttling. Use configs/pilot_gemini_free.yaml for free-tier Gemini.
+  requests_per_minute: ${REQUESTS_PER_MINUTE:0}
+  min_interval_seconds: ${MIN_REQUEST_INTERVAL_SECONDS:0}
+  max_requests_per_run: ${MAX_API_REQUESTS_PER_RUN:0}
+  max_retries: ${MAX_RETRIES:3}
+  retry_initial_seconds: ${RETRY_INITIAL_SECONDS:10}
+  retry_max_seconds: ${RETRY_MAX_SECONDS:90}
+  retry_jitter_seconds: ${RETRY_JITTER_SECONDS:1}
+  respect_retry_after: true
+  stop_on_daily_quota: true
+run:
+  resume_completed: ${RESUME_COMPLETED:true}
+prompt:
+  response_format: json
+  datamark_marker: "^"

@@ -1,0 +1,9 @@
+.env
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.pyc
+data/generated/
+results/*.jsonl
+results/*.csv
+!results/.gitkeep

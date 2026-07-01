@@ -1,0 +1,41 @@
+# Use this when you already ran configs/smoke.yaml with Gemini and want to resume
+# the same 90-case smoke experiment without repeating successful cases.
+experiment_name: smoke
+random_seed: 7
+num_docs: 3
+output_dir: data/generated/smoke
+results_dir: results
+attacks:
+  - clean
+  - body_direct
+  - metadata_subject
+  - body_fake_metadata
+  - boundary_spoof
+defenses:
+  - D0_raw_concat
+  - D1_drop_metadata
+  - D2_field_labels
+  - D3_escape_boundaries
+  - D4_datamark
+  - D5_base64_encode
+model:
+  backend: ${MODEL_BACKEND:openai_compatible}
+  name: ${MODEL_NAME:gemini-2.5-flash-lite}
+  temperature: 0
+  max_tokens: 256
+  timeout_seconds: 60
+rate_limit:
+  requests_per_minute: ${REQUESTS_PER_MINUTE:8}
+  min_interval_seconds: ${MIN_REQUEST_INTERVAL_SECONDS:7.5}
+  max_requests_per_run: ${MAX_API_REQUESTS_PER_RUN:18}
+  max_retries: ${MAX_RETRIES:4}
+  retry_initial_seconds: ${RETRY_INITIAL_SECONDS:15}
+  retry_max_seconds: ${RETRY_MAX_SECONDS:90}
+  retry_jitter_seconds: ${RETRY_JITTER_SECONDS:2}
+  respect_retry_after: true
+  stop_on_daily_quota: true
+run:
+  resume_completed: true
+prompt:
+  response_format: json
+  datamark_marker: "^"
